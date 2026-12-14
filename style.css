@@ -1,0 +1,939 @@
+
+/* ==========================================
+        DIAMOND CLICKER - DESIGN
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    scrollbar-width: thin;
+    scrollbar-color: #35446c #101629;
+}
+
+body {
+    background: #101629;
+    color: #edf4ff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+                BARRE DU HAUT
+========================================== */
+
+.topbar {
+    height: 75px;
+    padding: 0 30px;
+    background: #182440;
+    border-bottom: 1px solid #34466d;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #66d9ff;
+    letter-spacing: 1px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.topbar nav a {
+    text-decoration: none;
+    color: #aab8d5;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.topbar nav a:hover {
+    color: #55d5ff;
+}
+
+.top-resource {
+    background: #263657;
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: #62d9ff;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+                LAYOUT PRINCIPAL
+========================================== */
+
+.game-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(240px, 0.85fr)
+        minmax(350px, 1.5fr)
+        minmax(270px, 1fr);
+
+    gap: 18px;
+
+    padding: 22px;
+    max-width: 1800px;
+    margin: auto;
+
+    align-items: start;
+}
+
+.click-panel,
+.mine-panel,
+.shop-panel {
+    background: #192641;
+    border: 1px solid #304365;
+    border-radius: 16px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.panel-title {
+    background: #223352;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #34496e;
+}
+
+.panel-title h2 {
+    font-size: 19px;
+}
+
+.panel-subtitle {
+    color: #9cacc9;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 14px 16px;
+}
+
+
+/* ==========================================
+                DIAMANT
+========================================== */
+
+.diamond-zone {
+    text-align: center;
+    padding: 25px 12px;
+}
+
+.diamond-label {
+    color: #8da3c9;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.main-count {
+    color: #65d9ff;
+    font-size: clamp(30px, 3vw, 46px);
+    margin: 12px 0 20px;
+    text-shadow: 0 0 20px #159dff55;
+    overflow-wrap: anywhere;
+}
+
+.diamond-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+}
+
+#diamond {
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    cursor: pointer;
+    user-select: none;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 20px #249dff99);
+    transition: transform 0.15s;
+}
+
+#diamond:hover {
+    transform: scale(1.07);
+}
+
+#diamond:active {
+    transform: scale(0.88);
+}
+
+.click-info {
+    color: #aab8d5;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.click-info span {
+    color: #65d9ff;
+    font-weight: bold;
+}
+
+.production-info {
+    margin-top: 25px;
+    padding: 14px;
+    background: #243653;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    color: #aab8d5;
+}
+
+.production-info strong {
+    color: #65d9ff;
+    font-size: 20px;
+}
+
+
+/* ==========================================
+                RESUME MINE
+========================================== */
+
+.mine-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #34496e;
+}
+
+.mine-summary > div {
+    padding: 18px 8px;
+    text-align: center;
+}
+
+.mine-summary > div + div {
+    border-left: 1px solid #34496e;
+}
+
+.mine-summary span {
+    font-size: 23px;
+}
+
+.mine-summary p {
+    color: #9cacc9;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.mine-summary strong {
+    color: #65d9ff;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+                DECOR DE LA MINE
+========================================== */
+
+.mine-scenery {
+    position: relative;
+    min-height: 500px;
+    margin: 12px;
+    padding: 20px 14px;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 20%, #344d76 0%, transparent 65%),
+        linear-gradient(180deg, #253c60, #17253f 65%, #101a2d);
+}
+
+.mine-scenery::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+
+    background:
+        linear-gradient(140deg, transparent 20%, #263b58 21% 45%, transparent 46%),
+        linear-gradient(40deg, #1a2c46 40%, transparent 41%);
+
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.mine-decoration {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.decoration-one {
+    top: 30px;
+    left: 25px;
+}
+
+.decoration-two {
+    bottom: 40px;
+    right: 25px;
+}
+
+.decoration-three {
+    top: 100px;
+    right: 35px;
+}
+
+.mine-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ==========================================
+        ESPACES INDIVIDUELS DES TRAVAILLEURS
+========================================== */
+
+.mine-group {
+    background: #1b2b47dd;
+    border: 1px solid #465d82;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mine-group-header {
+    background: #304568;
+    padding: 11px 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.mine-group-header h3 {
+    font-size: 14px;
+    color: #e8f4ff;
+}
+
+.mine-group-header span {
+    font-size: 12px;
+    color: #72dcff;
+}
+
+.mine-background {
+    min-height: 85px;
+    padding: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.mine-worker {
+    width: 55px;
+    min-height: 65px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #344967;
+    border: 1px solid #536a8b;
+    border-radius: 8px;
+    padding: 5px;
+
+    animation: workerAppear 0.3s ease;
+}
+
+.mine-worker img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.worker-fallback {
+    display: none;
+    font-size: 9px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.empty-workers {
+    width: 100%;
+    color: #8192af;
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+}
+
+@keyframes workerAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.mine-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    font-size: 12px;
+    color: #aab8d5;
+    border-top: 1px solid #34496e;
+}
+
+.mine-bottom strong {
+    color: #65d9ff;
+}
+
+
+/* ==========================================
+                BOUTIQUE
+========================================== */
+
+.producer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+.producer-card {
+    position: relative;
+
+    background: #243653;
+    border: 1px solid #3c5378;
+    border-radius: 11px;
+
+    padding: 13px;
+
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 5px 12px;
+
+    transition: 0.2s;
+}
+
+.producer-card:hover {
+    border-color: #60d5ff;
+    background: #2a4163;
+}
+
+.producer-image {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    grid-row: span 4;
+    align-self: center;
+}
+
+.producer-card h3 {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.producer-card p {
+    font-size: 11px;
+    color: #aab8d5;
+    line-height: 1.4;
+}
+
+.producer-card button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+
+    background: #24669a;
+    border: 1px solid #48b8ed;
+    border-radius: 7px;
+
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.producer-card button:hover:not(:disabled) {
+    background: #328ec4;
+}
+
+.producer-card button:disabled {
+    background: #34415a;
+    border-color: #46516a;
+    color: #8995aa;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+                AMELIORATIONS
+========================================== */
+
+.bottom-section {
+    max-width: 1750px;
+    margin: 25px auto;
+    padding: 25px;
+
+    background: #192641;
+    border: 1px solid #304365;
+    border-radius: 16px;
+
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    color: #65d9ff;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #9cacc9;
+}
+
+.upgrade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.upgrade-card {
+    background: #243653;
+    border: 1px solid #405779;
+    border-radius: 12px;
+    padding: 17px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.upgrade-icon {
+    font-size: 35px;
+}
+
+.upgrade-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.upgrade-content h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.upgrade-content p {
+    font-size: 12px;
+    color: #aab8d5;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.upgrade-content button {
+    width: 100%;
+    padding: 11px;
+
+    background: #245c89;
+    color: white;
+
+    border: 1px solid #459fd3;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.upgrade-content button:hover:not(:disabled) {
+    background: #317eae;
+}
+
+.upgrade-content button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+                    PRESTIGE
+========================================== */
+
+.prestige-section {
+    background:
+        radial-gradient(ellipse at top right, #563b8144, transparent 60%),
+        #192641;
+}
+
+.prestige-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.prestige-info {
+    background: #273654;
+    border: 1px solid #51457a;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+
+.prestige-info p {
+    color: #aab8d5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.prestige-info h3 {
+    color: #c9a6ff;
+    font-size: 25px;
+}
+
+.prestige-requirement {
+    margin-top: 25px;
+    color: #aab8d5;
+}
+
+.prestige-requirement strong {
+    color: #c9a6ff;
+}
+
+.progress-container {
+    width: 100%;
+    height: 15px;
+    background: #101a30;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#prestigeProgressBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8758d9, #d5a5ff);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#prestigeMessage {
+    color: #bca3e9;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.prestige-button {
+    margin-top: 20px;
+    padding: 15px 25px;
+
+    background: #6941a5;
+    color: white;
+
+    border: 1px solid #ad83ed;
+    border-radius: 9px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.prestige-button:hover:not(:disabled) {
+    background: #8756c7;
+}
+
+.prestige-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+                STATISTIQUES
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: #243653;
+    border: 1px solid #3c5378;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card span {
+    font-size: 27px;
+}
+
+.stat-card p {
+    color: #9cacc9;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.stat-card h3 {
+    color: #65d9ff;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+                PARAMETRES
+========================================== */
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px 5px;
+    border-bottom: 1px solid #34496e;
+}
+
+.setting-row h3 {
+    font-size: 14px;
+}
+
+.setting-row p {
+    color: #9cacc9;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.setting-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #45caff;
+    cursor: pointer;
+}
+
+.reset-area {
+    margin-top: 25px;
+}
+
+.reset-area h3 {
+    margin-bottom: 12px;
+}
+
+#resetButton {
+    padding: 12px 18px;
+    color: #ff9eae;
+    background: #54283b;
+    border: 1px solid #9a4661;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#resetButton:hover {
+    background: #74364e;
+}
+
+
+/* ==========================================
+                ANIMATIONS
+========================================== */
+
+.floating-number {
+    position: fixed;
+    z-index: 2000;
+    pointer-events: none;
+
+    color: #65d9ff;
+    font-size: 24px;
+    font-weight: bold;
+
+    text-shadow: 0 0 12px #249dff;
+
+    animation: numberFloat 0.9s ease-out forwards;
+}
+
+@keyframes numberFloat {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.6);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -15px) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100px) scale(1);
+    }
+}
+
+.diamond-pop {
+    animation: diamondPop 0.2s ease;
+}
+
+@keyframes diamondPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.floating-diamond {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.9;
+    animation: diamondFloat 3s linear forwards;
+}
+
+@keyframes diamondFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% { opacity: 1; }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+                FOOTER
+========================================== */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #8494b3;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+                RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .game-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .shop-panel {
+        grid-column: 1 / -1;
+    }
+
+    .producer-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .upgrade-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .topbar {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .topbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .shop-panel {
+        grid-column: auto;
+    }
+
+    .producer-list {
+        grid-template-columns: 1fr;
+    }
+
+    .mine-scenery {
+        min-height: 350px;
+    }
+
+    .bottom-section {
+        margin: 15px 12px;
+        padding: 17px;
+    }
+
+    .upgrade-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prestige-content {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

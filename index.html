@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diamond Clicker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BARRE DU HAUT -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            💎 DIAMOND CLICKER
+        </div>
+
+        <nav>
+            <a href="#home">Mine</a>
+            <a href="#upgrade">Améliorations</a>
+            <a href="#shop">Travailleurs</a>
+            <a href="#prestige">Prestige</a>
+            <a href="#stats">Stats</a>
+            Projet scolaire
+        </nav>
+
+        <div class="top-resource">
+            <span>💎</span>
+            <span id="topCount">0</span>
+        </div>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="game-layout">
+
+
+        <!-- COLONNE GAUCHE : DIAMANT -->
+
+        <section class="click-panel" id="home">
+
+            <div class="panel-title">
+                <span>⛏️</span>
+                <h2>Ta mine</h2>
+            </div>
+
+            <div class="diamond-zone">
+
+                <p class="diamond-label">
+                    TES DIAMANTS
+                </p>
+
+                <h1 id="mainCount" class="main-count">
+                    0
+                </h1>
+
+                <div class="diamond-container">
+
+                    <img
+                        src="Diamond.png"
+                        id="diamond"
+                        alt="Diamant"
+                        draggable="false"
+                    >
+
+                </div>
+
+                <p class="click-info">
+                    +<span id="currentGain">1</span> 💎 par clic
+                </p>
+
+                <div class="production-info">
+
+                    <span>⚙️ Production automatique</span>
+
+                    <strong>
+                        <span id="autoDisplay">0</span> 💎/s
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="mine-summary">
+
+                <div>
+                    <span>👷</span>
+                    <p>Travailleurs</p>
+                    <strong id="minerCount">0</strong>
+                </div>
+
+                <div>
+                    <span>⚡</span>
+                    <p>Production</p>
+                    <strong id="mineProduction">0 💎/s</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLONNE CENTRALE : MINE VISIBLE -->
+
+        <section class="mine-panel">
+
+            <div class="panel-title">
+
+                <span>🏔️</span>
+                <h2>La mine</h2>
+
+            </div>
+
+            <p class="panel-subtitle">
+                Tes travailleurs exploitent les gisements de diamants.
+            </p>
+
+            <div class="mine-scenery">
+
+                <div class="mine-decoration decoration-one">💎</div>
+                <div class="mine-decoration decoration-two">💎</div>
+                <div class="mine-decoration decoration-three">✨</div>
+
+                <div id="mineVisual" class="mine-visual">
+
+                    <!-- Les travailleurs apparaissent ici -->
+
+                </div>
+
+            </div>
+
+            <div class="mine-bottom">
+
+                <span>🏔️ Mine en activité</span>
+
+                <span>
+                    Production : <strong id="mineProduction">0 💎/s</strong>
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLONNE DROITE : BOUTIQUE -->
+
+        <section class="shop-panel" id="shop">
+
+            <div class="panel-title">
+
+                <span>🛒</span>
+                <h2>Travailleurs</h2>
+
+            </div>
+
+            <p class="panel-subtitle">
+                Recrute des travailleurs pour augmenter ta production.
+            </p>
+
+            <div id="producerList" class="producer-list">
+
+                <!-- Les cartes sont générées en JavaScript -->
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- AMELIORATIONS -->
+
+    <section class="bottom-section" id="upgrade">
+
+        <div class="section-heading">
+
+            <h2>⚡ Améliorations</h2>
+
+            <p>Développe tes capacités d'extraction.</p>
+
+        </div>
+
+        <div class="upgrade-grid">
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">👆</div>
+
+                <div class="upgrade-content">
+
+                    <h3 id="clickPower">Puissance du clic : 1</h3>
+
+                    <p>Augmente les diamants gagnés à chaque clic.</p>
+
+                    <button id="clickButton">
+                        <span>Améliorer</span>
+                        <strong id="clickCost">10 💎</strong>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">🤖</div>
+
+                <div class="upgrade-content">
+
+                    <h3 id="autoClickPower">Auto-click : 0</h3>
+
+                    <p>Ajoute une production automatique.</p>
+
+                    <button id="autoClickButton">
+                        <span>Améliorer</span>
+                        <strong id="autoClickCost">50 💎</strong>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="upgrade-card">
+
+                <div class="upgrade-icon">🚀</div>
+
+                <div class="upgrade-content">
+
+                    <h3 id="megaAutoPower">Super auto-click : 0</h3>
+
+                    <p>Ajoute 5 unités d'auto-click.</p>
+
+                    <button id="megaAutoButton">
+                        <span>Améliorer</span>
+                        <strong id="megaAutoCost">500 💎</strong>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRESTIGE -->
+
+    <section class="bottom-section prestige-section" id="prestige">
+
+        <div class="section-heading">
+
+            <h2>👑 Prestige</h2>
+
+            <p>Recommence ton aventure avec un multiplicateur permanent.</p>
+
+        </div>
+
+        <div class="prestige-content">
+
+            <div class="prestige-info">
+
+                <p>Niveau de prestige</p>
+                <h3 id="prestigeLevel">0</h3>
+
+            </div>
+
+            <div class="prestige-info">
+
+                <p>Multiplicateur</p>
+                <h3 id="prestigeMultiplier">x1</h3>
+
+            </div>
+
+            <div class="prestige-info">
+
+                <p>Diamants gagnés cette partie</p>
+                <h3 id="runEarned">0</h3>
+
+            </div>
+
+        </div>
+
+        <p class="prestige-requirement">
+            Objectif : <strong id="prestigeRequirement">1 000 000 💎</strong>
+        </p>
+
+        <div class="progress-container">
+
+            <div id="prestigeProgressBar"></div>
+
+        </div>
+
+        <p id="prestigeMessage">
+            Continue à extraire des diamants !
+        </p>
+
+        <button id="prestigeButton" class="prestige-button" disabled>
+            👑 Effectuer un prestige
+        </button>
+
+    </section>
+
+
+    <!-- STATISTIQUES -->
+
+    <section class="bottom-section" id="stats">
+
+        <div class="section-heading">
+
+            <h2>📊 Statistiques</h2>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>💎</span>
+                <p>Diamants possédés</p>
+                <h3 id="statCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆</span>
+                <p>Total gagné</p>
+                <h3 id="statEarned">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>👆</span>
+                <p>Nombre de clics</p>
+                <h3 id="statClicks">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>⚡</span>
+                <p>Puissance du clic</p>
+                <h3 id="statPower">1</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>🤖</span>
+                <p>Production / seconde</p>
+                <h3 id="statAuto">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>🛒</span>
+                <p>Améliorations</p>
+                <h3 id="statUpgrades">0</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PARAMETRES -->
+
+    <section class="bottom-section" id="settings">
+
+        <div class="section-heading">
+            <h2>⚙️ Paramètres</h2>
+        </div>
+
+        <div class="setting-row">
+
+            <div>
+                <h3>Diamants flottants</h3>
+                <p>Afficher les petits diamants pendant les clics.</p>
+            </div>
+
+            <input type="checkbox" id="floatingToggle" checked>
+
+        </div>
+
+        <div class="setting-row">
+
+            <div>
+                <h3>Animations</h3>
+                <p>Afficher les nombres flottants.</p>
+            </div>
+
+            <input type="checkbox" id="animationToggle" checked>
+
+        </div>
+
+        <div class="reset-area">
+
+            <h3>Réinitialiser la partie</h3>
+
+            <button id="resetButton">
+                Réinitialiser ma partie
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        💎 DIAMOND CLICKER — Deviens le roi de la mine.
+    </footer>
+
+</body>
+</html>
